@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: bulksms-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: sms_user
+      POSTGRES_PASSWORD: strongpassword
+      POSTGRES_DB: bulksms_ke
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    container_name: bulksms-redis
+    ports:
+      - "6379:6379"
